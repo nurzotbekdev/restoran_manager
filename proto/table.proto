@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+package table;
+
+option go_package = "gen/table";
+
+service TableService {
+    rpc CreateTable(TableRequest) returns (MessageResponse);
+    rpc GetTables(Empty) returns (GetTableResponse);
+    rpc GetAvailableTables(Empty) returns (GetTableResponse);
+    rpc UpdateTable(UpdateTableRequest) returns (MessageResponse);
+    rpc DeleteTable(DeleteTableRequest) returns (MessageResponse);
+}
+
+message Empty {}
+
+message TableRequest {
+    int64 number = 1;
+    int64 capacity = 2;
+}
+
+message Table {
+    string id = 1;
+    int64 number = 2;
+    int64 capacity = 3;
+    string status = 4;
+}
+
+message GetTableResponse{
+    repeated Table tables = 1;
+}
+
+message UpdateTableRequest {
+    string id = 1;
+    optional int64 number = 2;
+    optional int64 capacity = 3;
+    optional string status = 4;
+}
+
+message DeleteTableRequest {
+    string id = 1;
+}
+
+message MessageResponse {
+    string message = 1;
+}

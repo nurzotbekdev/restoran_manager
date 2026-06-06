@@ -1,0 +1,59 @@
+syntax = "proto3";
+
+package order_item;
+
+option go_package = "gen/order_item";
+
+service OrderItemService {
+    rpc AddOrderItem(OrderItemRequest) returns (MessageResponse);
+    rpc GetOrderItems(GetOrderItemsRequest) returns (GetOrderItemsResponse);
+    rpc UpdateOrderItem(UpdateOrderItemRequest) returns (MessageResponse);
+    rpc DeleteOrderItem(DeleteOrderItemRequest) returns (MessageResponse);
+    rpc ClearOrderItems(ClearOrderItemsRequest) returns (MessageResponse);
+    rpc GetOrderItem(GetOrderItemRequest) returns (OrderItem);
+}
+
+message OrderItemRequest {
+    int64 order_id = 1;
+    int64 food_id = 2;
+    int64 quantity = 3;
+}
+
+message GetOrderItemsRequest {
+    string order_id = 1;
+}
+
+message OrderItem {
+    string id = 1;
+    int64 order_id = 2;
+    int64 food_id = 3;
+    string food_name = 4;
+    int32 quantity = 5;
+    double price = 6;
+    double total_price = 7;
+}
+
+message GetOrderItemsResponse {
+    repeated OrderItem items = 1;
+}
+
+message UpdateOrderItemRequest {
+    string id = 1;
+    int64 quantity = 2;
+}
+
+message DeleteOrderItemRequest {
+    string id = 1;
+}
+
+message ClearOrderItemsRequest {
+    int64 order_id = 1;
+}
+
+message GetOrderItemRequest {
+    string id = 1;
+}
+
+message MessageResponse {
+    string message = 1;
+}

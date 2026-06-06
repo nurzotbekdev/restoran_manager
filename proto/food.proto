@@ -1,0 +1,71 @@
+syntax = "proto3";
+
+package food;
+
+option go_package = "gen/food";
+
+service FoodService {
+    rpc CreateFood(FoodRequest) returns (MessageResponse);
+    rpc GetFoods(GetFoodRequest) returns (GetFoodResponse);
+    rpc GetFoodsAdmin(Empty) returns (GetFoodResponse);
+    rpc GetFoodSearch(GetFoodSearchRequest) returns (GetFoodResponse);
+    rpc UpdateFood(UpdateFoodRequest) returns (MessageResponse); 
+    rpc DeleteFood(DeleteFoodRequest) returns (MessageResponse);     
+}
+
+message Empty {}
+
+message FoodRequest {
+    int64 category_id = 1;
+    string name = 2;
+    string description = 3;
+    double price = 4;
+    bytes image = 5;
+    bool is_available = 6;
+}
+
+message GetFoodRequest {
+    int32 total = 2;
+    int32 page = 3;
+    int32 limit = 4;
+}
+
+message Food {
+    string id = 1;
+    int64 category_id = 2;
+    string name = 3;
+    string description = 4;
+    double price = 5;
+    string image_url = 6;
+    bool is_available = 7;
+    string category_name = 8;
+}
+
+message GetFoodResponse {
+    repeated Food foods = 1;
+}
+
+message GetFoodSearchRequest {
+    string name = 1;
+    int64 category_id = 2;
+    double min_price = 3;
+    double max_price = 4;
+}
+
+message UpdateFoodRequest {
+    string id = 1;
+    optional int64 category_id = 2;
+    optional string name = 3;
+    optional string description = 4;
+    optional double price = 5;
+    optional bytes image = 6;
+    optional bool is_available = 7;
+}
+
+message DeleteFoodRequest{
+    string id =1;
+}
+
+message MessageResponse {
+    string message = 1;
+}

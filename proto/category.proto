@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+package category;
+
+option go_package = "gen/category";
+
+service CategoryService {
+    rpc CreateCategory(CategoryRequest) returns (MessageResponse);
+    rpc GetCategories(Empty) returns (CategoryResponse);
+    rpc UpdateCategory(UpdateCategoryRequest) returns (MessageResponse);
+    rpc DeleteCategory(DeleteCategoryRequest) returns (MessageResponse);
+}
+
+message Empty {}
+
+message CategoryRequest {
+    string name = 1;
+}
+
+message Category {
+    string id = 1;
+    string name = 2;
+}
+
+message CategoryResponse {
+    repeated Category categories = 1;
+}
+
+message UpdateCategoryRequest {
+    string id = 1;
+    string name = 2;
+}
+
+message DeleteCategoryRequest {
+    string id = 1;
+}
+
+message MessageResponse {
+    string message = 1;
+}

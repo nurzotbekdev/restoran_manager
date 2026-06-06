@@ -1,0 +1,80 @@
+syntax = "proto3";
+
+package reservation;
+
+option go_package = "gen/reservation";
+
+service ReservationService {
+    rpc CreateReservation(CreateReservationRequest) returns (MessageResponse);
+    rpc GetReservations(Empty) returns (GetReservationsResponse);
+    rpc GetReservation(GetReservationRequest) returns (Reservation);
+    rpc UpdateReservationStatus(UpdateReservationStatusRequest) returns (MessageResponse);
+    rpc CancelReservation(CancelReservationRequest) returns (MessageResponse);
+    rpc DeleteReservation(DeleteReservationRequest) returns (MessageResponse);
+    rpc GetReservationsByUser(GetReservationsByUserRequest) returns (GetReservationsResponse);
+    rpc ConfirmReservation(ConfirmReservationRequest) returns (MessageResponse);
+    rpc ExtendReservation(ExtendReservationRequest) returns (MessageResponse);
+    rpc GetReservationStats(Empty) returns (ReservationStatsResponse);
+}
+
+message Empty {}
+
+message CreateReservationRequest {
+    int64 table_id = 1;
+    int32 guests_count = 2;
+    string reserved_at = 3; 
+}
+
+message Reservation {
+    string id = 1;
+    int64 user_id = 2;
+    int64 table_id = 3;
+    int32 guests_count = 4;
+    string reserved_at = 5;
+    string status = 6;
+}
+
+message GetReservationsResponse {
+    repeated Reservation reservations = 1;
+}
+
+message GetReservationRequest {
+    string id = 1;
+}
+
+message UpdateReservationStatusRequest {
+    string id = 1;
+    string status = 2;
+}
+
+message CancelReservationRequest {
+    string id = 1;
+}
+
+message DeleteReservationRequest {
+    string id = 1;
+}
+
+message GetReservationsByUserRequest {
+    int64 user_id = 1;
+}
+
+message ConfirmReservationRequest {
+    string id = 1;
+}
+
+message ExtendReservationRequest {
+    string id = 1;
+    string new_time = 2;
+}
+
+message ReservationStatsResponse {
+    int32 total_reservations = 1;
+    int32 pending = 2;
+    int32 confirmed = 3;
+    int32 cancelled = 4;
+}
+
+message MessageResponse {
+    string message = 1;
+}
